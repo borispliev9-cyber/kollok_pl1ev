@@ -1,0 +1,20 @@
+﻿using System;
+using System.Collections.Generic;
+using System.Linq;
+using System.Text;
+using System.Threading.Tasks;
+
+namespace kollok_pliev
+{
+    public class CarBySpeedComparer : IComparer<Car>
+    {
+        public int Compare(Car x, Car y)
+        {
+            if (ReferenceEquals(x, y)) return 0;
+            if (x is null) return -1;
+            if (y is null) return 1;
+
+            return x.MaxSpeed.CompareTo(y.MaxSpeed);
+        }
+    }
+}
